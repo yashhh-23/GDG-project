@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, status
-from app.db.mongo import get_db
+from app.core.db.mongo import get_db
 from app.dependencies import get_current_user
 from app.schemas.task import TaskCreate, TaskOut, TaskUpdate
 
