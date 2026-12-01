@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.db.mongo import close_mongo_connection, connect_to_mongo, mongo
-from app.routers import documents, tasks
+from app.routers import auth, categories, documents, events, notes, preferences, tasks
 
 
 @asynccontextmanager
@@ -24,7 +24,12 @@ app.add_middleware(
 )
 
 
+app.include_router(auth.router)
 app.include_router(tasks.router)
+app.include_router(notes.router)
+app.include_router(events.router)
+app.include_router(categories.router)
+app.include_router(preferences.router)
 app.include_router(documents.router)
 
 

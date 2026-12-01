@@ -1,3 +1,4 @@
+import certifi
 from pymongo import AsyncMongoClient
 from pymongo.asynchronous.database import AsyncDatabase
 from app.core.config import settings
@@ -12,7 +13,11 @@ mongo = MongoManager()
 
 
 async def connect_to_mongo() -> None:
-    mongo.client = AsyncMongoClient(settings.MONGODB_URI)
+    mongo.client = AsyncMongoClient(
+        settings.MONGODB_URI,
+        tlsCAFile=certifi.where(),
+        tlsAllowInvalidCertificates=True,
+    )
     mongo.db = mongo.client[settings.MONGODB_DB_NAME]
     await mongo.client.admin.command("ping")
 
